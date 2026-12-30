@@ -1,0 +1,5 @@
+*.zmiiplugin -text
+*.png -text
+*.cpp text eol=lf
+*.json text eol=lf
+*.tsv text eol=lf

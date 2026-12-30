@@ -1,0 +1,11 @@
+$ErrorActionPreference='Stop'
+New-Item -ItemType Directory -Force "$PSScriptRoot\build"|Out-Null
+& g++ -std=c++17 -O2 -finput-charset=UTF-8 -static -s -shared "$PSScriptRoot\game.cpp" -o "$PSScriptRoot\build\game.dll" -lgdiplus -lshlwapi -lgdi32 -luser32 '-Wl,--no-insert-timestamp'
+if($LASTEXITCODE){throw 'Game build failed'}
+$meta=[IO.File]::ReadAllText("$PSScriptRoot\guide.json").Replace([string][char]13,'')
+$words=[IO.File]::ReadAllText("$PSScriptRoot\words.tsv").Replace([string][char]13,'').Trim()
+$nl=[string][char]10
+$file="$PSScriptRoot\Zmii-Game.zmiiplugin"
+[IO.File]::Copy("$PSScriptRoot\build\game.dll",$file,$true)
+[IO.File]::AppendAllText($file,$nl+'ZMII-GAME-META-1'+$nl+$words+$nl+'---STUDIO---'+$nl+$meta,[Text.UTF8Encoding]::new($false))
+(Get-FileHash $file).Hash
