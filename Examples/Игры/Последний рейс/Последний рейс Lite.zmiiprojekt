@@ -1,0 +1,9 @@
+{
+  "name": "Последний рейс Lite",
+  "entry": "Последний рейс Lite.zmii",
+  "version": "1.0.0",
+  "plugins": [
+    "game",
+    "lite"
+  ]
+}

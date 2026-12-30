@@ -1,0 +1,9 @@
+{
+  "name": "Плюш Lite",
+  "entry": "Плюш Lite.zmii",
+  "version": "1.0.0",
+  "plugins": [
+    "game",
+    "lite"
+  ]
+}

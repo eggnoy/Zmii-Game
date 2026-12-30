@@ -3,3 +3,6 @@
 *.cpp text eol=lf
 *.json text eol=lf
 *.tsv text eol=lf
+*.zmii text eol=lf
+*.zmiiprojekt text eol=lf
+*.md text eol=lf
